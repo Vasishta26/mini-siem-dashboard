@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini SIEM Dashboard</title>
+</head>
+
+<body>
+
+<h1>Security Monitoring Dashboard</h1>
+
+<p>Total Failed Logins: {{data.total_failed}}</p>
+
+<p>Top Attacker IP: {{data.top_ip}}</p>
+
+<p>Attempts: {{data.top_attempts}}</p>
+
+<h2>Suspicious IPs</h2>
+
+<ul>
+{% for ip, attempts in data.suspicious_ips.items() %}
+<li>{{ip}} : {{attempts}} attempts</li>
+{% endfor %}
+</ul>
+
+</body>
+
+</html>
